@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Business Etiquette: Negotiations in Shanghai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --pixel-font: 'Press Start 2P', monospace;
+            --ui-font: 'Rubik', sans-serif;
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            touch-action: none;
+            background-color: #12141d;
+            color: #f8fafc;
+            font-family: var(--ui-font);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pixel-text {
+            font-family: var(--pixel-font);
+            line-height: 1.45;
+        }
+
+        .pixel-box {
+            background: #1e2230;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), inset 0 0 0 2px #12141d;
+            border-radius: 14px;
+        }
+
+        .pixel-btn {
+            font-family: var(--ui-font);
+            font-weight: 800;
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+            color: #12141d;
+            border: 2px solid #fef3c7;
+            box-shadow: 0 4px 0 #92400e;
+            border-radius: 12px;
+            transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .pixel-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #92400e;
+        }
+
+        .action-ready {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+            color: #ffffff !important;
+            border-color: #a7f3d0 !important;
+            box-shadow: 0 4px 0 #065f46, 0 0 18px rgba(16, 185, 129, 0.55) !important;
+            animation: pulseAction 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseAction {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .option-btn {
+            text-align: left;
+            background: #282e42;
+            border: 2px solid #475569;
+            box-shadow: 0 3px 0 #12141d;
+            color: #f8fafc;
+            border-radius: 12px;
+            min-height: 52px;
+            transition: transform 0.08s, border-color 0.12s, background 0.12s;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            background: #353d57;
+            border-color: #f59e0b;
+        }
+
+        #app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            padding-top: max(6px, var(--sat));
+            padding-bottom: max(8px, var(--sab));
+        }
+
+        #canvas-stage {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+            background: #161924;
+            border-top: 2px solid #334155;
+            border-bottom: 2px solid #334155;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            touch-action: none;
+        }
+
+        .dpad-btn {
+            background: #262b3d;
+            border: 2px solid #475569;
+            box-shadow: 0 4px 0 #0f111a;
+            color: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            touch-action: none;
+            transition: transform 0.05s, background 0.05s;
+        }
+
+        .dpad-btn.pressed, .dpad-btn:active {
+            background: #f59e0b;
+            color: #12141d;
+            border-color: #fef3c7;
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #92400e;
+        }
+
+        .custom-scroll {
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-shell">
+        <!-- Compact top status bar (HUD) -->
+        <header class="shrink-0 px-2.5 py-1.5 bg-[#1b1f2c] flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                    <span id="location-badge" class="bg-red-600/30 border border-red-500/60 text-red-200 text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0">
+                        MAIN OFFICE
+                    </span>
+                    <span id="stage-badge" class="pixel-text text-[10px] text-amber-400 shrink-0">1/6</span>
+                    <span class="text-slate-600">•</span>
+                    <div class="flex items-center gap-1 min-w-0">
+                        <span class="text-xs">🤝</span>
+                        <div class="w-14 sm:w-20 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-600 shrink-0">
+                            <div id="trust-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                        <span id="trust-value" class="text-[11px] font-extrabold text-emerald-400">100%</span>
+                    </div>
+                </div>
+                <p id="objective-text" class="text-xs text-slate-200 font-semibold truncate mt-0.5">
+                    Goal: Approach Manager Li
+                </p>
+            </div>
+
+            <!-- Music and SFX toggles -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="music-toggle" class="w-9 h-9 bg-[#262b3d] active:bg-slate-700 border border-slate-600 rounded-xl flex items-center justify-center text-base" title="Chinese Music">
+                    🎵
+                </button>
+                <button id="sfx-toggle" class="w-9 h-9 bg-[#262b3d] active:bg-slate-700 border border-slate-600 rounded-xl flex items-center justify-center text-base" title="Sound Effects">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- Game Viewport (Canvas with smart mobile camera) -->
+        <main id="canvas-stage">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Contextual interaction prompt -->
+            <div id="interact-prompt" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-[#12141d]/95 border-2 border-amber-400 text-amber-300 px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 pointer-events-none z-10 max-w-[92%]">
+                <span class="text-sm shrink-0">💬</span>
+                <span id="interact-label" class="text-xs font-bold truncate">Tap "TALK"</span>
+            </div>
+
+            <!-- Start Screen Overlay -->
+            <div id="start-overlay" class="absolute inset-0 bg-[#12141d]/92 backdrop-blur-xs flex items-center justify-center p-3 z-30">
+                <div class="pixel-box max-w-md w-full p-4 sm:p-6 text-center">
+                    <div class="inline-block bg-red-600/25 border border-red-500 text-red-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2">
+                        🇨🇳 MOBILE EDITION 🇪🇺
+                    </div>
+                    <h1 class="pixel-text text-sm sm:text-base text-amber-400 mb-2.5 leading-relaxed">
+                        BUSINESS ETIQUETTE:<br>NEGOTIATIONS IN SHANGHAI
+                    </h1>
+                    <p class="text-slate-200 text-xs sm:text-sm mb-4 leading-relaxed">
+                        Play as a European manager, complete <b>6 negotiation stages</b> across the main office and the Round Table room, and celebrate the deal dancing at the Shanghai Plaza!
+                    </p>
+
+                    <div class="bg-[#12141d] p-2.5 rounded-xl border border-slate-700 mb-4 text-left space-y-1.5 text-xs text-slate-300">
+                        <div>🕹️ <b>D-Pad</b> below or <b>tap the floor</b> to walk</div>
+                        <div>💬 <b>"TALK" button</b> or <b>tap a partner</b> to negotiate</div>
+                    </div>
+
+                    <button id="start-btn" class="pixel-btn w-full py-3.5 text-sm sm:text-base uppercase tracking-wide">
+                        ▶ Start Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Bottom-Sheet Dialogue & Choices -->
+            <div id="dialogue-overlay" class="hidden absolute inset-0 bg-[#0d0f17]/85 backdrop-blur-xs flex flex-col justify-end sm:justify-center p-2 sm:p-4 z-20">
+                <div class="pixel-box w-full max-w-lg mx-auto p-3.5 sm:p-5 max-h-[94%] overflow-y-auto custom-scroll">
+                    <!-- Partner Header -->
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 mb-2.5 gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="npc-avatar" class="w-11 h-11 rounded-xl bg-red-950 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0">
+                                🎁
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="npc-level-tag" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0">STAGE 1/6</span>
+                                    <h2 id="npc-name" class="font-extrabold text-base text-white truncate">Manager Li</h2>
+                                </div>
+                                <p id="npc-role" class="text-[11px] text-slate-400 truncate">Head of Business Development</p>
+                            </div>
+                        </div>
+                        <button id="close-dialogue-btn" class="shrink-0 text-slate-300 active:text-white bg-slate-800 px-3 py-2 rounded-xl text-xs font-bold border border-slate-600">
+                            Leave ✕
+                        </button>
+                    </div>
+
+                    <!-- Speech & Question -->
+                    <div class="bg-[#12141d] border-l-4 border-red-500 p-3 rounded-r-xl mb-3">
+                        <p id="npc-speech" class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-1.5"></p>
+                        <p id="npc-question" class="text-sm sm:text-base font-extrabold text-amber-300 leading-snug"></p>
+                    </div>
+
+                    <!-- Thumb-friendly Answer Buttons -->
+                    <div id="options-container" class="space-y-2"></div>
+
+                    <!-- Feedback Card -->
+                    <div id="feedback-box" class="hidden mt-2 p-3.5 rounded-xl border-2">
+                        <div class="flex items-start gap-2.5">
+                            <span id="feedback-icon" class="text-2xl shrink-0">✅</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-extrabold text-sm sm:text-base mb-1"></h3>
+                                <p id="feedback-desc" class="text-xs sm:text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <button id="feedback-continue-btn" class="pixel-btn w-full mt-3.5 py-3 text-sm">
+                            Continue ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Victory Banner over Shanghai Dance Plaza -->
+            <div id="victory-banner" class="hidden absolute top-2.5 left-2.5 right-2.5 bg-[#12141d]/90 backdrop-blur-xs border-2 border-amber-400 rounded-2xl p-3 z-20 shadow-xl">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-base">🎊</span>
+                            <span class="pixel-text text-[10px] sm:text-xs text-emerald-400">DEAL SIGNED!</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">
+                            Trust: <b id="final-trust-text" class="text-emerald-400">100%</b> • <span id="final-rank-text" class="text-amber-300 font-bold">Guanxi Master</span>
+                        </p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">
+                            Dancing with colleagues & Guangchangwu grandmas (广场舞)!
+                        </p>
+                    </div>
+                    <button id="restart-btn" class="pixel-btn px-3.5 py-2.5 text-xs uppercase shrink-0">
+                        ↻ Replay
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Touch Controls for Smartphones -->
+        <footer id="mobile-controls" class="shrink-0 px-3 pt-2 pb-1 bg-[#161924] flex items-center justify-between gap-3">
+            <!-- D-Pad -->
+            <div class="grid grid-cols-3 gap-1.5 w-40 h-32">
+                <div></div>
+                <button data-dir="up" class="dpad-btn" aria-label="Up">▲</button>
+                <div></div>
+                <button data-dir="left" class="dpad-btn" aria-label="Left">◀</button>
+                <button data-dir="down" class="dpad-btn" aria-label="Down">▼</button>
+                <button data-dir="right" class="dpad-btn" aria-label="Right">▶</button>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex-1 flex flex-col items-end justify-center gap-1.5">
+                <button id="mobile-action-btn" class="pixel-btn w-full max-w-[190px] h-20 px-3 flex flex-col items-center justify-center gap-1 text-center">
+                    <span id="action-btn-icon" class="text-2xl">💬</span>
+                    <span id="action-btn-text" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">TALK</span>
+                </button>
+                <span class="text-[10px] text-slate-400 text-right pr-1">Or tap the screen to walk</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * AUDIO ENGINE: CHINESE PENTATONIC MELODY, DANCE BEAT & SFX
+         * ============================================================================
+         */
+        class ChineseSoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.musicEnabled = true;
+                this.sfxEnabled = true;
+                this.musicMode = 'none'; // 'none' | 'office' | 'dance'
+                this.stepIndex = 0;
+                this.timerId = null;
+                this.lastStepTime = 0;
+                this.beatPulse = 0;
+            }
+
+            unlock() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        this.ctx = new AudioCtx();
+                    }
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {}
+            }
+
+            setMusicMode(mode) {
+                if (this.musicMode === mode) return;
+                this.musicMode = mode;
+                this.stepIndex = 0;
+                if (this.timerId) {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                }
+                if (mode === 'none') return;
+
+                const tempoMs = mode === 'dance' ? 140 : 300;
+                this.timerId = setInterval(() => this.tickMusic(), tempoMs);
+            }
+
+            playGuzheng(freq, duration = 0.6, vol = 0.05) {
+                if (!this.musicEnabled || !freq) return;
+                try {
+                    this.unlock();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const overtone = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'triangle';
+                    overtone.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.setValueAtTime(freq * 1.008, now + duration * 0.45);
+                    osc.frequency.linearRampToValueAtTime(freq, now + duration);
+                    overtone.frequency.setValueAtTime(freq * 2, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+                    osc.connect(gain);
+                    overtone.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now);
+                    overtone.start(now);
+                    osc.stop(now + duration + 0.02);
+                    overtone.stop(now + duration + 0.02);
+                } catch (e) {}
+            }
+
+            playDanceNote(freq, isBass = false, duration = 0.15, vol = 0.06) {
+                if (!this.musicEnabled || !freq) return;
+                try {
+                    this.unlock();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = isBass ? 'sawtooth' : 'square';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration + 0.01);
+                } catch (e) {}
+            }
+
+            playKick() {
+                if (!this.musicEnabled) return;
+                try {
+                    this.unlock();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } catch (e) {}
+            }
+
+            tickMusic() {
+                if (!this.musicEnabled) return;
+                const P = {
+                    C3: 130.81, D3: 146.83, E3: 164.81, G3: 196.00, A3: 220.00,
+                    C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.00, A4: 440.00,
+                    C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00
+                };
+
+                if (this.musicMode === 'office') {
+                    const melody = [
+                        P.E4, P.G4, P.A4, P.C5,  P.A4, P.G4, P.E4, 0,
+                        P.D4, P.E4, P.G4, P.A4,  P.G4, P.E4, P.D4, 0,
+                        P.C4, P.D4, P.E4, P.G4,  P.A4, P.C5, P.D5, P.C5,
+                        P.A4, P.G4, P.E4, P.D4,  P.C4, 0,    P.G3, 0
+                    ];
+                    const bass = [
+                        P.C3, 0, P.G3, 0,  P.A3, 0, P.E3, 0,
+                        P.D3, 0, P.A3, 0,  P.G3, 0, P.D3, 0,
+                        P.C3, 0, P.E3, 0,  P.A3, 0, P.G3, 0,
+                        P.D3, 0, P.G3, 0,  P.C3, 0, P.C3, 0
+                    ];
+                    const idx = this.stepIndex % melody.length;
+                    if (melody[idx]) this.playGuzheng(melody[idx], 0.65, 0.045);
+                    if (bass[idx]) this.playGuzheng(bass[idx], 0.85, 0.032);
+                    this.stepIndex++;
+                } else if (this.musicMode === 'dance') {
+                    const lead = [
+                        P.G5, P.E5, P.G5, P.A5,  P.G5, P.E5, P.D5, P.E5,
+                        P.C5, P.D5, P.E5, P.G5,  P.A5, P.G5, P.E5, 0,
+                        P.A5, P.G5, P.A5, P.C5,  P.D5, P.E5, P.G5, P.E5,
+                        P.D5, P.C5, P.D5, P.E5,  P.C5, 0,    P.G4, P.A4
+                    ];
+                    const bass = [
+                        P.C3, P.C4, P.C3, P.C4,  P.A3, P.A4, P.A3, P.A4,
+                        P.D3, P.D4, P.D3, P.D4,  P.G3, P.G4, P.G3, P.G4,
+                        P.A3, P.A4, P.A3, P.A4,  P.E3, P.E4, P.E3, P.E4,
+                        P.D3, P.D4, P.G3, P.G4,  P.C3, P.G3, P.C3, 0
+                    ];
+                    const idx = this.stepIndex % lead.length;
+                    if (idx % 2 === 0) {
+                        this.playKick();
+                        this.beatPulse = 1.0;
+                    }
+                    if (lead[idx]) this.playDanceNote(lead[idx], false, 0.14, 0.05);
+                    if (bass[idx]) this.playDanceNote(bass[idx], true, 0.12, 0.04);
+                    this.stepIndex++;
+                }
+            }
+
+            playSfx(freq, type, duration, vol = 0.1, delay = 0) {
+                if (!this.sfxEnabled) return;
+                try {
+                    this.unlock();
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
+            }
+
+            step() {
+                const now = performance.now();
+                if (now - this.lastStepTime < 230) return;
+                this.lastStepTime = now;
+                this.playSfx(145 + Math.random() * 25, 'triangle', 0.045, 0.035);
+            }
+
+            talk() {
+                this.playSfx(440, 'square', 0.06, 0.06, 0);
+                this.playSfx(587, 'square', 0.07, 0.06, 0.05);
+            }
+
+            door() {
+                this.playSfx(392, 'triangle', 0.08, 0.09, 0);
+                this.playSfx(523.25, 'triangle', 0.13, 0.09, 0.07);
+            }
+
+            success() {
+                this.playSfx(523.25, 'square', 0.09, 0.09, 0);
+                this.playSfx(659.25, 'square', 0.09, 0.09, 0.09);
+                this.playSfx(783.99, 'square', 0.11, 0.09, 0.18);
+                this.playSfx(1046.5, 'square', 0.22, 0.11, 0.28);
+            }
+
+            error() {
+                this.playSfx(230, 'sawtooth', 0.14, 0.09, 0);
+                this.playSfx(175, 'sawtooth', 0.22, 0.09, 0.13);
+            }
+
+            locked() {
+                this.playSfx(160, 'square', 0.07, 0.07, 0);
+                this.playSfx(130, 'square', 0.09, 0.07, 0.08);
+            }
+
+            victory() {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0, 0.1, 0.2, 0.3, 0.45, 0.58];
+                notes.forEach((n, i) => this.playSfx(n, 'square', 0.14, 0.1, times[i]));
+            }
+        }
+
+        const audio = new ChineseSoundEngine();
+
+        ['touchstart', 'mousedown', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => audio.unlock(), { once: true, passive: true });
+        });
+
+        /**
+         * ============================================================================
+         * 6 STAGES & CHINESE BUSINESS ETIQUETTE RULES
+         * ============================================================================
+         */
+        const LEVELS_DATA = [
+            {
+                id: 1,
+                location: 'office1',
+                name: "Manager Li",
+                role: "Head of Business Development",
+                avatar: "🎁",
+                speech: "\"Ni Hao! Welcome to our Shanghai office. We are delighted to host you today!\"",
+                question: "What gift should you present to your Chinese partner upon first meeting?",
+                options: [
+                    {
+                        text: "1) An expensive Swiss wristwatch",
+                        correct: false,
+                        explanation: "Incorrect! In Chinese, \"giving a clock/watch\" (送钟) sounds identical to \"attending a funeral\" and symbolizes death or parting."
+                    },
+                    {
+                        text: "2) A tea set wrapped in crisp white paper",
+                        correct: false,
+                        explanation: "Incorrect! White symbolizes mourning in Chinese culture. Gifts should never be wrapped in white paper."
+                    },
+                    {
+                        text: "3) Local souvenirs from your home country in red or gold wrapping",
+                        correct: true,
+                        explanation: "Correct! Red and gold represent good luck and prosperity, while a souvenir from your homeland shows genuine respect."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                location: 'roundtable',
+                name: "Deputy Dir. Zhao",
+                role: "Head of Project Management",
+                avatar: "🪑",
+                speech: "\"Please come into our Round Table Meeting Room! Let's review our upcoming collaboration.\"",
+                question: "Which seat should you take at the round table?",
+                options: [
+                    {
+                        text: "1) The seat of honor to the right of the host",
+                        correct: true,
+                        explanation: "Correct! In China, the guest of honor sits to the right of the host, usually facing the entrance."
+                    },
+                    {
+                        text: "2) The seat closest to the door so you don't bother anyone",
+                        correct: false,
+                        explanation: "Incorrect! Seats near the door are traditionally reserved for junior staff and interpreters, not honored guests."
+                    },
+                    {
+                        text: "3) Sit directly in the main host's seat facing the door without waiting",
+                        correct: false,
+                        explanation: "Incorrect! The main seat belongs to the senior host, and guests should always wait to be seated."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                location: 'roundtable',
+                name: "CFO Sun",
+                role: "Chief Financial Officer",
+                avatar: "🍵",
+                speech: "\"Allow me to pour you some freshly brewed high-mountain oolong tea.\"",
+                question: "How should you thank your partner for pouring your tea according to etiquette?",
+                options: [
+                    {
+                        text: "1) Loudly refuse and slide your cup away",
+                        correct: false,
+                        explanation: "Incorrect! Refusing your host's hospitality hurts trust and prevents building warm \"guanxi\" (relationships)."
+                    },
+                    {
+                        text: "2) Tap two bent fingers lightly on the table (\"finger kowtow\")",
+                        correct: true,
+                        explanation: "Correct! Tapping your index and middle fingers on the table is a classic, respectful way to say thank you for tea."
+                    },
+                    {
+                        text: "3) Drink the entire cup in one gulp immediately",
+                        correct: false,
+                        explanation: "Incorrect! Tea should be sipped slowly and appreciatively while showing gratitude with the finger tap."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                location: 'roundtable',
+                name: "Director Liu",
+                role: "Director of Strategy",
+                avatar: "⚖️",
+                speech: "\"We have prepared the initial delivery schedule. Do all the terms work for you?\"",
+                question: "One clause doesn't work for you. How do you object so your partner doesn't \"lose face\" (mianzi)?",
+                options: [
+                    {
+                        text: "1) Bluntly say in front of everyone: \"No, that's a bad deal.\"",
+                        correct: false,
+                        explanation: "Incorrect! A blunt public refusal causes your partner to lose \"face\" (mianzi) and can derail the negotiation."
+                    },
+                    {
+                        text: "2) Say: \"We appreciate your effort—we'll think carefully and discuss this further.\"",
+                        correct: true,
+                        explanation: "Correct! Diplomatic, indirect phrasing preserves harmony and protects your partner's face while leaving room to adjust terms."
+                    },
+                    {
+                        text: "3) Close your folder silently and walk out of the room",
+                        correct: false,
+                        explanation: "Incorrect! Walking out silently is seen as deeply disrespectful and ends the business relationship."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                location: 'office1',
+                name: "Director Wang",
+                role: "Commercial Director",
+                avatar: "📇",
+                speech: "\"Great work at the round table! Let's officially exchange business cards.\"",
+                question: "What is the proper way to present and receive a business card in China?",
+                options: [
+                    {
+                        text: "1) Hand it with one hand and stuff their card into your pocket",
+                        correct: false,
+                        explanation: "Incorrect! Presenting with one hand looks careless, and stuffing a card in your pocket shows disrespect."
+                    },
+                    {
+                        text: "2) Write notes directly on their business card in front of them",
+                        correct: false,
+                        explanation: "Incorrect! A business card represents the person's \"face\"; writing on it in front of them is considered rude."
+                    },
+                    {
+                        text: "3) Present and receive with both hands, study it carefully, and place it neatly on the table",
+                        correct: true,
+                        explanation: "Correct! Using both hands and reading the card carefully shows genuine respect for your partner's title and status."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                location: 'office1',
+                name: "CEO Chen",
+                role: "Chief Executive Officer",
+                avatar: "🥂",
+                speech: "\"You navigated every stage brilliantly! Let's raise our glasses to a lasting partnership!\"",
+                question: "How should you clink glasses with a more senior executive during a toast?",
+                options: [
+                    {
+                        text: "1) Hold the rim of your glass slightly lower than the senior partner's glass",
+                        correct: true,
+                        explanation: "Correct! Keeping your glass rim lower than your senior's glass is a key sign of respect and hierarchy in China."
+                    },
+                    {
+                        text: "2) Hold your glass higher and clink aggressively to show confidence",
+                        correct: false,
+                        explanation: "Incorrect! Raising your glass higher than a senior executive appears arrogant and disrespectful."
+                    },
+                    {
+                        text: "3) Cross your arms and refuse to raise a glass",
+                        correct: false,
+                        explanation: "Incorrect! A shared toast seals trust and goodwill; refusing to participate can offend your host."
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * GAME WORLD, LOCATIONS & SMART MOBILE CAMERA
+         * ============================================================================
+         */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const WORLD_W = 800;
+        const WORLD_H = 500;
+
+        const state = {
+            started: false,
+            dialogueOpen: false,
+            currentLocation: 'office1', // 'office1' | 'roundtable' | 'dance'
+            currentLevel: 1,            // 1..6, 7 = victory (dance plaza)
+            trust: 100,
+            activeNpcId: null,
+            animTime: 0,
+            floatingTexts: [],
+            targetPoint: null,
+            transitionAlpha: 0,
+            confetti: []
+        };
+
+        const camera = {
+            x: 0,
+            y: 0,
+            scale: 1
+        };
+
+        const player = {
+            x: 110,
+            y: 350,
+            w: 28,
+            h: 36,
+            speed: 195,
+            dir: 'right',
+            moving: false,
+            walkFrame: 0
+        };
+
+        const npcs = [
+            // Location 1: Main Office (Stages 1, 5, 6)
+            { id: 1, location: 'office1', x: 225, y: 215, w: 28, h: 36, suitColor: '#1e3a8a', tieColor: '#ef4444', hairColor: '#111827', glasses: true, completed: false },
+            { id: 5, location: 'office1', x: 435, y: 295, w: 28, h: 36, suitColor: '#374151', tieColor: '#f59e0b', hairColor: '#1f2937', glasses: false, completed: false },
+            { id: 6, location: 'office1', x: 645, y: 185, w: 28, h: 36, suitColor: '#7f1d1d', tieColor: '#fbbf24', hairColor: '#9ca3af', glasses: true, completed: false },
+
+            // Location 2: Round Table Meeting Room (Stages 2, 3, 4)
+            { id: 2, location: 'roundtable', x: 245, y: 235, w: 28, h: 36, suitColor: '#0f766e', tieColor: '#fbbf24', hairColor: '#111827', glasses: false, completed: false },
+            { id: 3, location: 'roundtable', x: 386, y: 125, w: 28, h: 36, suitColor: '#4338ca', tieColor: '#f43f5e', hairColor: '#1f2937', glasses: true, completed: false },
+            { id: 4, location: 'roundtable', x: 525, y: 235, w: 28, h: 36, suitColor: '#374151', tieColor: '#f59e0b', hairColor: '#374151', glasses: false, completed: false }
+        ];
+
+        const LOCATION_OBSTACLES = {
+            office1: [
+                { x: 0, y: 0, w: 800, h: 68 },
+                { x: 0, y: 486, w: 800, h: 14 },
+                { x: 0, y: 0, w: 14, h: 500 },
+                { x: 786, y: 0, w: 14, h: 500 },
+                { x: 162, y: 205, w: 54, h: 66 },
+                { x: 372, y: 285, w: 54, h: 66 },
+                { x: 580, y: 175, w: 56, h: 72 },
+                { x: 32, y: 82, w: 32, h: 36 },
+                { x: 32, y: 135, w: 36, h: 75 },
+                { x: 280, y: 82, w: 28, h: 30 },
+                { x: 500, y: 82, w: 28, h: 30 },
+                { x: 740, y: 425, w: 28, h: 32 }
+            ],
+            roundtable: [
+                { x: 0, y: 0, w: 800, h: 68 },
+                { x: 0, y: 486, w: 800, h: 14 },
+                { x: 0, y: 0, w: 14, h: 500 },
+                { x: 786, y: 0, w: 14, h: 500 },
+                { x: 318, y: 185, w: 164, h: 150 },
+                { x: 36, y: 82, w: 30, h: 32 },
+                { x: 734, y: 82, w: 30, h: 32 },
+                { x: 734, y: 425, w: 30, h: 32 }
+            ]
+        };
+
+        const LOCATION_DOORS = {
+            office1: {
+                x: 360, y: 44, w: 80, h: 42,
+                isActive: () => state.currentLevel >= 2 && state.currentLevel <= 4,
+                targetLoc: 'roundtable',
+                spawnX: 386, spawnY: 420,
+                badgeText: 'ROUND TABLE ▲'
+            },
+            roundtable: {
+                x: 360, y: 454, w: 80, h: 42,
+                isActive: () => state.currentLevel >= 5 && state.currentLevel <= 6,
+                targetLoc: 'office1',
+                spawnX: 386, spawnY: 112,
+                badgeText: 'MAIN OFFICE ▼'
+            }
+        };
+
+        const keys = { up: false, down: false, left: false, right: false };
+
+        function resizeCanvas() {
+            const stage = document.getElementById('canvas-stage');
+            const rect = stage.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(1, Math.round(rect.width * dpr));
+            canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function updateCamera(dt) {
+            const cw = canvas.width;
+            const ch = canvas.height;
+            if (!cw || !ch) return;
+
+            if (state.currentLocation === 'dance') {
+                camera.scale = Math.min(cw / WORLD_W, ch / WORLD_H);
+                camera.x = (WORLD_W - cw / camera.scale) / 2;
+                camera.y = (WORLD_H - ch / camera.scale) / 2;
+                return;
+            }
+
+            const fitScale = Math.min(cw / WORLD_W, ch / WORLD_H);
+            const isPortrait = ch > cw * 1.05;
+            const targetScale = isPortrait
+                ? Math.max(fitScale * 1.48, ch / 475)
+                : fitScale;
+
+            camera.scale = targetScale;
+
+            const viewW = cw / camera.scale;
+            const viewH = ch / camera.scale;
+
+            let targetCamX = (player.x + player.w / 2) - viewW / 2;
+            let targetCamY = (player.y + player.h / 2) - viewH / 2;
+
+            if (viewW >= WORLD_W) {
+                targetCamX = (WORLD_W - viewW) / 2;
+            } else {
+                targetCamX = Math.max(0, Math.min(WORLD_W - viewW, targetCamX));
+            }
+
+            if (viewH >= WORLD_H) {
+                targetCamY = (WORLD_H - viewH) / 2;
+            } else {
+                targetCamY = Math.max(0, Math.min(WORLD_H - viewH, targetCamY));
+            }
+
+            const lerp = Math.min(1, dt * 8);
+            camera.x += (targetCamX - camera.x) * lerp;
+            camera.y += (targetCamY - camera.y) * lerp;
+        }
+
+        function screenToWorld(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const dprX = canvas.width / rect.width;
+            const dprY = canvas.height / rect.height;
+            const canvasX = (clientX - rect.left) * dprX;
+            const canvasY = (clientY - rect.top) * dprY;
+
+            return {
+                x: canvasX / camera.scale + camera.x,
+                y: canvasY / camera.scale + camera.y
+            };
+        }
+
+        function triggerLocationTransition(targetLoc, spawnX, spawnY) {
+            audio.door();
+            state.transitionAlpha = 1.0;
+            state.currentLocation = targetLoc;
+            state.targetPoint = null;
+            player.x = spawnX;
+            player.y = spawnY;
+            updateHUD();
+        }
+
+        function rectsOverlap(a, b) {
+            return (
+                a.x < b.x + b.w &&
+                a.x + a.w > b.x &&
+                a.y < b.y + b.h &&
+                a.y + a.h > b.y
+            );
+        }
+
+        function canMoveTo(nx, ny) {
+            const footBox = {
+                x: nx + 4,
+                y: ny + 18,
+                w: player.w - 8,
+                h: player.h - 18
+            };
+
+            const obsList = LOCATION_OBSTACLES[state.currentLocation] || [];
+            for (const obs of obsList) {
+                if (rectsOverlap(footBox, obs)) return false;
+            }
+
+            for (const npc of npcs) {
+                if (npc.location !== state.currentLocation) continue;
+                const npcFoot = { x: npc.x + 4, y: npc.y + 18, w: npc.w - 8, h: npc.h - 18 };
+                if (rectsOverlap(footBox, npcFoot)) return false;
+            }
+
+            return true;
+        }
+
+        function getNearbyNpc() {
+            const px = player.x + player.w / 2;
+            const py = player.y + player.h / 2;
+
+            for (const n of npcs) {
+                if (n.location !== state.currentLocation) continue;
+                const nx = n.x + n.w / 2;
+                const ny = n.y + n.h / 2;
+                if (Math.hypot(px - nx, py - ny) < 86) {
+                    return n;
+                }
+            }
+            return null;
+        }
+
+        function isNearActiveDoor() {
+            const door = LOCATION_DOORS[state.currentLocation];
+            if (!door || !door.isActive()) return null;
+            const px = player.x + player.w / 2;
+            const py = player.y + player.h / 2;
+            const dx = door.x + door.w / 2;
+            const dy = door.y + door.h / 2;
+            return Math.hypot(px - dx, py - dy) < 75 ? door : null;
+        }
+
+        function addFloatingText(x, y, text, color = '#fbbf24') {
+            state.floatingTexts.push({ x, y, text, color, life: 1.5 });
+        }
+
+        function initConfetti() {
+            const colors = ['#ef4444', '#fbbf24', '#34d399', '#38bdf8', '#f472b6', '#a78bfa'];
+            state.confetti = [];
+            for (let i = 0; i < 65; i++) {
+                state.confetti.push({
+                    x: Math.random() * WORLD_W,
+                    y: Math.random() * WORLD_H,
+                    w: 5 + Math.random() * 4,
+                    h: 5 + Math.random() * 4,
+                    vy: 35 + Math.random() * 55,
+                    phase: Math.random() * Math.PI * 2,
+                    color: colors[i % colors.length]
+                });
+            }
+        }
+
+        /**
+         * ============================================================================
+         * GAME LOOP UPDATE
+         * ============================================================================
+         */
+        function update(dt) {
+            state.animTime += dt;
+            if (state.transitionAlpha > 0) {
+                state.transitionAlpha = Math.max(0, state.transitionAlpha - dt * 2.5);
+            }
+            if (audio.beatPulse > 0) {
+                audio.beatPulse = Math.max(0, audio.beatPulse - dt * 4.5);
+            }
+
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = state.floatingTexts[i];
+                ft.y -= 28 * dt;
+                ft.life -= dt;
+                if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+            }
+
+            if (state.currentLocation === 'dance') {
+                updateCamera(dt);
+                for (const c of state.confetti) {
+                    c.y += c.vy * dt;
+                    c.x += Math.sin(state.animTime * 3 + c.phase) * 25 * dt;
+                    if (c.y > WORLD_H) {
+                        c.y = -10;
+                        c.x = Math.random() * WORLD_W;
+                    }
+                }
+                return;
+            }
+
+            if (!state.started || state.dialogueOpen) {
+                player.moving = false;
+                updateCamera(dt);
+                return;
+            }
+
+            let dx = 0;
+            let dy = 0;
+            if (keys.up) dy -= 1;
+            if (keys.down) dy += 1;
+            if (keys.left) dx -= 1;
+            if (keys.right) dx += 1;
+
+            if (dx !== 0 || dy !== 0) {
+                state.targetPoint = null;
+            } else if (state.targetPoint) {
+                const px = player.x + player.w / 2;
+                const py = player.y + player.h / 2;
+                const diffX = state.targetPoint.x - px;
+                const diffY = state.targetPoint.y - py;
+                const dist = Math.hypot(diffX, diffY);
+
+                if (dist > 6) {
+                    dx = diffX / dist;
+                    dy = diffY / dist;
+                } else {
+                    state.targetPoint = null;
+                }
+            }
+
+            if (dx !== 0 || dy !== 0) {
+                if (!state.targetPoint && dx !== 0 && dy !== 0) {
+                    const inv = 1 / Math.sqrt(2);
+                    dx *= inv;
+                    dy *= inv;
+                }
+
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    player.dir = dx > 0 ? 'right' : 'left';
+                } else {
+                    player.dir = dy > 0 ? 'down' : 'up';
+                }
+
+                const nextX = player.x + dx * player.speed * dt;
+                const nextY = player.y + dy * player.speed * dt;
+
+                let moved = false;
+                if (canMoveTo(nextX, player.y)) {
+                    player.x = nextX;
+                    moved = true;
+                }
+                if (canMoveTo(player.x, nextY)) {
+                    player.y = nextY;
+                    moved = true;
+                }
+
+                player.moving = moved;
+                if (moved) {
+                    player.walkFrame += dt * 10;
+                    audio.step();
+                } else {
+                    state.targetPoint = null;
+                }
+            } else {
+                player.moving = false;
+                player.walkFrame = 0;
+            }
+
+            const door = LOCATION_DOORS[state.currentLocation];
+            if (door && door.isActive()) {
+                const playerBox = { x: player.x, y: player.y, w: player.w, h: player.h };
+                if (rectsOverlap(playerBox, door)) {
+                    triggerLocationTransition(door.targetLoc, door.spawnX, door.spawnY);
+                    updateCamera(dt);
+                    return;
+                }
+            }
+
+            const nearNpc = getNearbyNpc();
+            const nearDoor = isNearActiveDoor();
+            const promptEl = document.getElementById('interact-prompt');
+            const labelEl = document.getElementById('interact-label');
+            const actionBtn = document.getElementById('mobile-action-btn');
+            const actionIcon = document.getElementById('action-btn-icon');
+            const actionText = document.getElementById('action-btn-text');
+
+            if (nearNpc) {
+                const lvlData = LEVELS_DATA.find(l => l.id === nearNpc.id);
+                promptEl.classList.remove('hidden');
+                if (nearNpc.completed) {
+                    labelEl.textContent = `${lvlData.name}: Approved ✓`;
+                    actionBtn.classList.remove('action-ready');
+                    actionIcon.textContent = '✅';
+                    actionText.textContent = 'DONE';
+                } else if (nearNpc.id > state.currentLevel) {
+                    labelEl.textContent = `🔒 Complete Stage ${state.currentLevel} first`;
+                    actionBtn.classList.remove('action-ready');
+                    actionIcon.textContent = '🔒';
+                    actionText.textContent = `STAGE ${state.currentLevel}`;
+                } else {
+                    labelEl.textContent = `Talk to ${lvlData.name}`;
+                    actionBtn.classList.add('action-ready');
+                    actionIcon.textContent = '💬';
+                    actionText.textContent = 'TALK!';
+                }
+            } else if (nearDoor) {
+                promptEl.classList.remove('hidden');
+                labelEl.textContent = `Enter: ${nearDoor.badgeText}`;
+                actionBtn.classList.add('action-ready');
+                actionIcon.textContent = '🚪';
+                actionText.textContent = 'ENTER';
+            } else {
+                promptEl.classList.add('hidden');
+                actionBtn.classList.remove('action-ready');
+                actionIcon.textContent = '💬';
+                actionText.textContent = 'TALK';
+            }
+
+            updateCamera(dt);
+        }
+
+        /**
+         * ============================================================================
+         * PIXEL-ART RENDERING
+         * ============================================================================
+         */
+        function drawPixelRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+        }
+
+        function drawSkylineWindows(windows) {
+            drawPixelRect(0, 0, WORLD_W, 68, '#334155');
+            drawPixelRect(0, 62, WORLD_W, 6, '#1e293b');
+
+            windows.forEach((wx) => {
+                drawPixelRect(wx, 10, 165, 48, '#0f172a');
+                drawPixelRect(wx + 4, 14, 157, 40, '#38bdf8');
+                drawPixelRect(wx + 4, 34, 157, 20, '#7dd3fc');
+                drawPixelRect(wx + 16, 22, 18, 32, '#1e3a8a');
+                drawPixelRect(wx + 42, 16, 22, 38, '#1d4ed8');
+                drawPixelRect(wx + 78, 15, 4, 39, '#be185d');
+                drawPixelRect(wx + 75, 22, 10, 8, '#ec4899');
+                drawPixelRect(wx + 76, 36, 8, 7, '#ec4899');
+                drawPixelRect(wx + 102, 18, 22, 36, '#1e40af');
+                drawPixelRect(wx + 132, 24, 18, 30, '#3b82f6');
+                drawPixelRect(wx + 48, 22, 3, 3, '#fef08a');
+                drawPixelRect(wx + 108, 24, 3, 3, '#fef08a');
+                drawPixelRect(wx + 81, 14, 2, 40, '#1e293b');
+            });
+        }
+
+        function drawOfficeDoor(door) {
+            if (!door) return;
+            const active = door.isActive();
+            const isTop = door.y < 100;
+
+            if (isTop) {
+                drawPixelRect(door.x - 4, 14, door.w + 8, 54, '#1e293b');
+                drawPixelRect(door.x, 18, door.w, 50, active ? '#fef08a' : '#7f1d1d');
+                drawPixelRect(door.x - 16, 4, door.w + 32, 16, active ? '#065f46' : '#334155');
+                ctx.strokeStyle = active ? '#34d399' : '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(door.x - 16, 4, door.w + 32, 16);
+
+                ctx.fillStyle = active ? '#ecfdf5' : '#cbd5e1';
+                ctx.font = 'bold 9px "Rubik", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(active ? door.badgeText : 'ROUND TABLE 🔒', door.x + door.w / 2, 12);
+            } else {
+                drawPixelRect(door.x, 476, door.w, 24, active ? '#fef08a' : '#475569');
+                drawPixelRect(door.x - 18, 456, door.w + 36, 18, active ? '#065f46' : '#334155');
+                ctx.strokeStyle = active ? '#34d399' : '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(door.x - 18, 456, door.w + 36, 18);
+
+                ctx.fillStyle = active ? '#ecfdf5' : '#cbd5e1';
+                ctx.font = 'bold 9px "Rubik", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(active ? door.badgeText : 'EXIT 🔒', door.x + door.w / 2, 465);
+            }
+        }
+
+        function drawOffice1() {
+            const tileSize = 32;
+            for (let y = 68; y < WORLD_H; y += tileSize) {
+                for (let x = 0; x < WORLD_W; x += tileSize) {
+                    const isEven = ((x / tileSize) + (y / tileSize)) % 2 === 0;
+                    drawPixelRect(x, y, tileSize, tileSize, isEven ? '#e2d6c1' : '#d8cab2');
+                    ctx.strokeStyle = 'rgba(130, 112, 85, 0.16)';
+                    ctx.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+                }
+            }
+
+            // Stage 1 Carpet (Blue)
+            drawPixelRect(135, 175, 150, 145, '#2b4c7e');
+            drawPixelRect(141, 181, 138, 133, '#365d99');
+            ctx.strokeStyle = '#93c5fd';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(145, 185, 130, 125);
+
+            // Stage 5 Carpet (Emerald)
+            drawPixelRect(345, 255, 150, 145, '#1e5641');
+            drawPixelRect(351, 261, 138, 133, '#276e53');
+            ctx.strokeStyle = '#6ee7b7';
+            ctx.strokeRect(355, 265, 130, 125);
+
+            // Stage 6 Carpet (Red & Gold VIP)
+            drawPixelRect(550, 145, 160, 155, '#7f1d1d');
+            drawPixelRect(556, 151, 148, 143, '#991b1b');
+            ctx.strokeStyle = '#fbbf24';
+            ctx.strokeRect(560, 155, 140, 135);
+
+            drawSkylineWindows([90, 545]);
+            drawOfficeDoor(LOCATION_DOORS.office1);
+
+            [62, 738].forEach(lx => {
+                drawPixelRect(lx, 18, 14, 18, '#dc2626');
+                drawPixelRect(lx + 2, 15, 10, 3, '#fbbf24');
+                drawPixelRect(lx + 2, 36, 10, 3, '#fbbf24');
+            });
+
+            drawZoneBadge(210, 305, "STAGE 1: GIFT", true, npcs[0].completed);
+            drawZoneBadge(420, 385, "STAGE 5: CARDS", state.currentLevel >= 5, npcs[1].completed);
+            drawZoneBadge(630, 285, "STAGE 6: TOAST", state.currentLevel >= 6, npcs[2].completed);
+
+            drawWaterCooler(32, 82);
+            drawSofa(32, 135);
+            drawPlant(280, 82);
+            drawPlant(500, 82);
+            drawPlant(740, 425);
+
+            drawMeetingTable(162, 205, 54, 66, 'gift');
+            drawMeetingTable(372, 285, 54, 66, 'cards');
+            drawMeetingTable(580, 175, 56, 72, 'tea');
+        }
+
+        function drawRoundtableRoom() {
+            const tileSize = 32;
+            for (let y = 68; y < WORLD_H; y += tileSize) {
+                for (let x = 0; x < WORLD_W; x += tileSize) {
+                    const isEven = ((x / tileSize) + (y / tileSize)) % 2 === 0;
+                    drawPixelRect(x, y, tileSize, tileSize, isEven ? '#9a5b32' : '#8c5029');
+                    ctx.strokeStyle = 'rgba(45, 20, 5, 0.22)';
+                    ctx.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+                }
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(400, 265, 175, 0, Math.PI * 2);
+            ctx.fillStyle = '#7f1d1d';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.stroke();
+            ctx.restore();
+
+            drawPixelRect(0, 0, WORLD_W, 68, '#451a03');
+            drawPixelRect(0, 62, WORLD_W, 6, '#270e02');
+
+            [140, 375, 610].forEach(sx => {
+                drawPixelRect(sx, 8, 52, 50, '#fef3c7');
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(sx, 8, 52, 50);
+                drawPixelRect(sx + 8, 34, 16, 16, '#065f46');
+                drawPixelRect(sx + 20, 26, 22, 24, '#047857');
+                drawPixelRect(sx + 34, 14, 8, 8, '#dc2626');
+            });
+
+            [80, 285, 515, 720].forEach(lx => {
+                drawPixelRect(lx, 16, 14, 18, '#dc2626');
+                drawPixelRect(lx + 2, 13, 10, 3, '#fbbf24');
+                drawPixelRect(lx + 2, 34, 10, 3, '#fbbf24');
+            });
+
+            drawChair(275, 245);
+            drawChair(388, 152);
+            drawChair(502, 245);
+            drawChair(388, 342);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(400, 272, 82, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(400, 260, 82, 0, Math.PI * 2);
+            ctx.fillStyle = '#5c260c';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#d97706';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(400, 260, 44, 0, Math.PI * 2);
+            ctx.fillStyle = '#92400e';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.stroke();
+            ctx.restore();
+
+            drawPixelRect(392, 248, 16, 14, '#059669');
+            drawPixelRect(396, 244, 8, 4, '#fbbf24');
+            drawPixelRect(374, 255, 8, 8, '#f8fafc');
+            drawPixelRect(418, 255, 8, 8, '#f8fafc');
+            drawPixelRect(396, 274, 8, 8, '#f8fafc');
+            drawPixelRect(396, 232, 8, 8, '#f8fafc');
+
+            drawZoneBadge(245, 290, "STAGE 2: SEATING", state.currentLevel >= 2, npcs[3].completed);
+            drawZoneBadge(400, 108, "STAGE 3: TEA", state.currentLevel >= 3, npcs[4].completed);
+            drawZoneBadge(555, 290, "STAGE 4: REFUSAL", state.currentLevel >= 4, npcs[5].completed);
+
+            drawPorcelainVase(36, 82);
+            drawPorcelainVase(734, 82);
+            drawPlant(734, 425);
+
+            drawOfficeDoor(LOCATION_DOORS.roundtable);
+        }
+
+        function drawChair(x, y) {
+            drawPixelRect(x, y, 24, 24, '#78350f');
+            drawPixelRect(x + 3, y + 3, 18, 18, '#b91c1c');
+        }
+
+        function drawPorcelainVase(x, y) {
+            drawPixelRect(x + 4, y + 26, 22, 6, 'rgba(0,0,0,0.25)');
+            drawPixelRect(x + 8, y + 8, 14, 20, '#f8fafc');
+            drawPixelRect(x + 10, y + 3, 10, 6, '#e2e8f0');
+            drawPixelRect(x + 10, y + 13, 10, 4, '#1d4ed8');
+            drawPixelRect(x + 12, y + 20, 6, 4, '#2563eb');
+        }
+
+        /**
+         * ============================================================================
+         * FINAL LOCATION: SHANGHAI EVENING DANCE PLAZA
+         * ============================================================================
+         */
+        function drawDanceCelebrationScene() {
+            const beat = audio.beatPulse;
+            const t = state.animTime;
+
+            drawPixelRect(0, 0, WORLD_W, 250, '#0f172a');
+            drawPixelRect(0, 110, WORLD_W, 140, '#1e1b4b');
+
+            const buildings = [
+                { x: 25, w: 45, h: 145, c: '#1e3a8a', neon: '#38bdf8' },
+                { x: 82, w: 55, h: 175, c: '#312e81', neon: '#f472b6' },
+                { x: 155, w: 38, h: 130, c: '#1e40af', neon: '#fbbf24' },
+                { x: 250, w: 50, h: 165, c: '#1e3a8a', neon: '#34d399' },
+                { x: 485, w: 52, h: 170, c: '#312e81', neon: '#38bdf8' },
+                { x: 555, w: 42, h: 140, c: '#1e40af', neon: '#f472b6' },
+                { x: 660, w: 58, h: 180, c: '#1e3a8a', neon: '#fbbf24' },
+                { x: 730, w: 46, h: 135, c: '#312e81', neon: '#34d399' }
+            ];
+            buildings.forEach(b => {
+                const by = 240 - b.h;
+                drawPixelRect(b.x, by, b.w, b.h, b.c);
+                drawPixelRect(b.x + 4, by + 6, b.w - 8, 4, b.neon);
+                for (let wy = by + 18; wy < 225; wy += 16) {
+                    for (let wx = b.x + 8; wx < b.x + b.w - 10; wx += 12) {
+                        drawPixelRect(wx, wy, 5, 7, ((wx + wy) % 3 === 0) ? '#fef08a' : '#38bdf8');
+                    }
+                }
+            });
+
+            // Oriental Pearl Tower
+            drawPixelRect(396, 52, 8, 188, '#be185d');
+            drawPixelRect(386, 95, 28, 22, '#ec4899');
+            drawPixelRect(390, 155, 20, 18, '#f43f5e');
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(400, 106, 18 + beat * 8, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(244, 114, 182, 0.25)';
+            ctx.fill();
+            ctx.restore();
+
+            drawPixelRect(0, 240, WORLD_W, 260, '#1e293b');
+            drawPixelRect(0, 240, WORLD_W, 8, '#475569');
+            for (let x = 0; x < WORLD_W; x += 40) {
+                drawPixelRect(x, 248, 2, 252, 'rgba(148, 163, 184, 0.12)');
+            }
+
+            ctx.save();
+            ctx.globalAlpha = 0.14 + beat * 0.08;
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.moveTo(220, 240);
+            ctx.lineTo(130 + Math.sin(t * 2) * 40, 500);
+            ctx.lineTo(310 + Math.sin(t * 2) * 40, 500);
+            ctx.fill();
+
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.moveTo(580, 240);
+            ctx.lineTo(490 - Math.sin(t * 2) * 40, 500);
+            ctx.lineTo(670 - Math.sin(t * 2) * 40, 500);
+            ctx.fill();
+            ctx.restore();
+
+            // Background: Two synchronized groups of dancing grandmas with fans
+            const group1 = [
+                { x: 65, y: 245 }, { x: 112, y: 245 }, { x: 159, y: 245 },
+                { x: 88, y: 274 }, { x: 135, y: 274 }
+            ];
+            group1.forEach(p => drawDancingGrandma(p.x, p.y, '#e11d48', '#fbbf24', 1));
+
+            const group2 = [
+                { x: 595, y: 245 }, { x: 642, y: 245 }, { x: 689, y: 245 },
+                { x: 618, y: 274 }, { x: 665, y: 274 }
+            ];
+            group2.forEach(p => drawDancingGrandma(p.x, p.y, '#0d9488', '#f472b6', -1));
+
+            drawBoombox(382, 256, beat);
+
+            // Foreground: European manager dancing with Chinese colleagues
+            const dancers = [
+                { x: 175, y: 375, suit: '#1e3a8a', tie: '#ef4444', hair: '#111827', skin: '#fde68a', label: 'Manager Li', isEuro: false },
+                { x: 270, y: 385, suit: '#0f766e', tie: '#fbbf24', hair: '#111827', skin: '#fde68a', label: 'Dep. Zhao', isEuro: false },
+                { x: 382, y: 392, suit: '#2563eb', tie: '#f59e0b', hair: '#92400e', skin: '#ffedd5', label: 'YOU (Europe)', isEuro: true },
+                { x: 495, y: 385, suit: '#374151', tie: '#f59e0b', hair: '#1f2937', skin: '#fde68a', label: 'Dir. Wang', isEuro: false },
+                { x: 590, y: 375, suit: '#7f1d1d', tie: '#fbbf24', hair: '#9ca3af', skin: '#fde68a', label: 'CEO Chen', isEuro: false }
+            ];
+            dancers.forEach(d => drawDancingColleague(d));
+
+            for (const c of state.confetti) {
+                drawPixelRect(c.x, c.y, c.w, c.h, c.color);
+            }
+        }
+
+        function drawDancingGrandma(baseX, baseY, outfitColor, fanColor, dirSign) {
+            const t = state.animTime * 6.5;
+            const bounce = Math.abs(Math.sin(t)) * -4;
+            const sway = Math.sin(t * 0.5) * 4 * dirSign;
+            const x = Math.round(baseX + sway);
+            const y = Math.round(baseY + bounce);
+
+            drawPixelRect(x + 3, baseY + 28, 18, 4, 'rgba(0,0,0,0.35)');
+            drawPixelRect(x + 6, y + 20, 4, 8, '#1e293b');
+            drawPixelRect(x + 14, y + 20, 4, 8, '#1e293b');
+            drawPixelRect(x + 4, y + 10, 16, 11, outfitColor);
+            drawPixelRect(x + 11, y + 10, 2, 11, '#fef08a');
+
+            if (Math.sin(t) > 0) {
+                drawPixelRect(x + 1, y + 4, 3, 8, outfitColor);
+                drawPixelRect(x + 20, y + 4, 3, 8, outfitColor);
+                drawPixelRect(x + 18, y - 2, 9, 6, fanColor);
+            } else {
+                drawPixelRect(x + 1, y + 11, 3, 8, outfitColor);
+                drawPixelRect(x + 20, y + 11, 3, 8, outfitColor);
+                drawPixelRect(x + 19, y + 15, 8, 5, fanColor);
+            }
+
+            drawPixelRect(x + 6, y + 1, 12, 10, '#fde68a');
+            drawPixelRect(x + 6, y - 1, 12, 3, '#cbd5e1');
+            drawPixelRect(x + 9, y - 4, 6, 4, '#94a3b8');
+            drawPixelRect(x + 8, y + 5, 2, 2, '#0f172a');
+            drawPixelRect(x + 14, y + 5, 2, 2, '#0f172a');
+        }
+
+        function drawBoombox(x, y, beat) {
+            const s = Math.round(beat * 2);
+            drawPixelRect(x - s, y - s, 36 + s * 2, 20 + s * 2, '#334155');
+            drawPixelRect(x + 4, y + 4, 10, 10, '#0f172a');
+            drawPixelRect(x + 22, y + 4, 10, 10, '#0f172a');
+            drawPixelRect(x + 6, y + 6, 6, 6, '#fbbf24');
+            drawPixelRect(x + 24, y + 6, 6, 6, '#fbbf24');
+            const noteY = y - 10 - ((state.animTime * 22) % 18);
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('♪ ♫', x + 18, noteY);
+        }
+
+        function drawDancingColleague(d) {
+            const t = state.animTime * 6.5;
+            const bounce = Math.abs(Math.sin(t)) * -7;
+            const stepShift = Math.sin(t * 0.5) * 6;
+            const x = Math.round(d.x + stepShift);
+            const y = Math.round(d.y + bounce);
+
+            drawPixelRect(x + 4, d.y + 38, 26, 6, 'rgba(0,0,0,0.4)');
+            const legKick = Math.sin(t) * 4;
+            drawPixelRect(x + 8, y + 28 + legKick, 6, 11, '#0f172a');
+            drawPixelRect(x + 20, y + 28 - legKick, 6, 11, '#0f172a');
+
+            drawPixelRect(x + 5, y + 14, 24, 16, d.suit);
+            drawPixelRect(x + 14, y + 14, 6, 12, '#f8fafc');
+            drawPixelRect(x + 16, y + 16, 2, 9, d.tie);
+
+            if (Math.floor(t / 2) % 2 === 0) {
+                drawPixelRect(x + 1, y + 4, 4, 12, d.suit);
+                drawPixelRect(x + 29, y + 4, 4, 12, d.suit);
+                drawPixelRect(x + 1, y + 1, 4, 4, d.skin);
+                drawPixelRect(x + 29, y + 1, 4, 4, d.skin);
+            } else {
+                drawPixelRect(x + 1, y + 14, 4, 10, d.suit);
+                drawPixelRect(x + 29, y + 3, 4, 13, d.suit);
+                drawPixelRect(x + 29, y, 4, 4, d.skin);
+            }
+
+            drawPixelRect(x + 8, y, 18, 15, d.skin);
+            drawPixelRect(x + 7, y - 2, 20, 5, d.hair);
+            drawPixelRect(x + 11, y + 6, 3, 3, '#0f172a');
+            drawPixelRect(x + 20, y + 6, 3, 3, '#0f172a');
+            drawPixelRect(x + 14, y + 11, 6, 2, '#dc2626');
+
+            ctx.font = d.isEuro ? 'bold 10px "Rubik", sans-serif' : 'bold 9px "Rubik", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText(d.label, x + 18, d.y + 52);
+            ctx.fillStyle = d.isEuro ? '#fbbf24' : '#e2e8f0';
+            ctx.fillText(d.label, x + 17, d.y + 51);
+        }
+
+        function drawZoneBadge(cx, cy, text, unlocked, completed) {
+            const w = Math.max(88, text.length * 6.2);
+            const h = 18;
+            const x = cx - w / 2;
+            const y = cy - h / 2;
+            const bg = completed ? '#065f46' : (unlocked ? '#92400e' : '#1e293b');
+            const border = completed ? '#34d399' : (unlocked ? '#fbbf24' : '#475569');
+            drawPixelRect(x, y, w, h, bg);
+            ctx.strokeStyle = border;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, w, h);
+
+            ctx.fillStyle = completed ? '#a7f3d0' : (unlocked ? '#fef3c7' : '#94a3b8');
+            ctx.font = 'bold 9px "Rubik", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(completed ? `${text} ✓` : text, cx, cy + 0.5);
+        }
+
+        function drawWaterCooler(x, y) {
+            drawPixelRect(x + 2, y + 32, 28, 6, 'rgba(0,0,0,0.2)');
+            drawPixelRect(x + 4, y + 14, 24, 22, '#f8fafc');
+            drawPixelRect(x + 6, y + 18, 20, 8, '#cbd5e1');
+            drawPixelRect(x + 10, y + 21, 3, 3, '#ef4444');
+            drawPixelRect(x + 19, y + 21, 3, 3, '#3b82f6');
+            drawPixelRect(x + 7, y, 18, 15, '#38bdf8');
+            drawPixelRect(x + 10, y + 3, 4, 9, '#bae6fd');
+        }
+
+        function drawSofa(x, y) {
+            drawPixelRect(x + 2, y + 70, 34, 7, 'rgba(0,0,0,0.2)');
+            drawPixelRect(x, y, 12, 72, '#1e3a8a');
+            drawPixelRect(x + 10, y + 4, 24, 64, '#2563eb');
+            drawPixelRect(x + 2, y, 32, 8, '#1d4ed8');
+            drawPixelRect(x + 2, y + 64, 32, 8, '#1d4ed8');
+        }
+
+        function drawPlant(x, y) {
+            drawPixelRect(x + 4, y + 26, 20, 6, 'rgba(0,0,0,0.22)');
+            drawPixelRect(x + 7, y + 16, 14, 12, '#b45309');
+            drawPixelRect(x + 5, y + 14, 18, 4, '#d97706');
+            drawPixelRect(x + 4, y + 4, 20, 12, '#15803d');
+            drawPixelRect(x + 8, y, 12, 10, '#22c55e');
+            drawPixelRect(x + 2, y + 8, 8, 6, '#16a34a');
+            drawPixelRect(x + 18, y + 7, 8, 6, '#16a34a');
+        }
+
+        function drawMeetingTable(x, y, w, h, propType) {
+            drawPixelRect(x + 4, y + h - 2, w - 4, 8, 'rgba(0,0,0,0.25)');
+            drawPixelRect(x + 6, y + h - 8, 6, 10, '#451a03');
+            drawPixelRect(x + w - 12, y + h - 8, 6, 10, '#451a03');
+            drawPixelRect(x, y, w, h - 6, '#78350f');
+            drawPixelRect(x + 3, y + 3, w - 6, h - 12, '#92400e');
+
+            if (propType === 'gift') {
+                drawPixelRect(x + 18, y + 22, 18, 16, '#dc2626');
+                drawPixelRect(x + 25, y + 22, 4, 16, '#fbbf24');
+                drawPixelRect(x + 18, y + 28, 18, 4, '#fbbf24');
+            } else if (propType === 'cards') {
+                drawPixelRect(x + 13, y + 16, 14, 18, '#f8fafc');
+                drawPixelRect(x + 30, y + 26, 12, 8, '#fef08a');
+            } else if (propType === 'tea') {
+                drawPixelRect(x + 19, y + 18, 16, 13, '#059669');
+                drawPixelRect(x + 15, y + 38, 8, 8, '#f8fafc');
+                drawPixelRect(x + 33, y + 38, 8, 8, '#f8fafc');
+            }
+        }
+
+        function drawCharacter(char, isPlayer) {
+            const bob = (!isPlayer)
+                ? Math.sin(state.animTime * 3 + char.id) * 1.5
+                : (char.moving ? Math.abs(Math.sin(char.walkFrame)) * -3 : 0);
+
+            const x = Math.round(char.x);
+            const y = Math.round(char.y + bob);
+
+            drawPixelRect(x + 4, Math.round(char.y) + char.h - 4, char.w - 8, 6, 'rgba(0,0,0,0.32)');
+
+            const legOffset = (isPlayer && char.moving) ? Math.sin(char.walkFrame) * 3 : 0;
+            drawPixelRect(x + 7, y + 25 + legOffset, 5, 9, '#111827');
+            drawPixelRect(x + 16, y + 25 - legOffset, 5, 9, '#111827');
+
+            const suit = isPlayer ? '#2563eb' : char.suitColor;
+            drawPixelRect(x + 4, y + 13, 20, 14, suit);
+            drawPixelRect(x + 11, y + 13, 6, 11, '#f8fafc');
+            const tie = isPlayer ? '#f59e0b' : char.tieColor;
+            drawPixelRect(x + 13, y + 15, 2, 8, tie);
+
+            drawPixelRect(x + 1, y + 14 - legOffset * 0.5, 4, 10, suit);
+            drawPixelRect(x + 23, y + 14 + legOffset * 0.5, 4, 10, suit);
+            drawPixelRect(x + 1, y + 23 - legOffset * 0.5, 4, 3, '#fed7aa');
+            drawPixelRect(x + 23, y + 23 + legOffset * 0.5, 4, 3, '#fed7aa');
+
+            const skin = isPlayer ? '#ffedd5' : '#fde68a';
+            drawPixelRect(x + 6, y + 1, 16, 13, skin);
+
+            const hair = isPlayer ? '#92400e' : char.hairColor;
+            drawPixelRect(x + 5, y, 18, 4, hair);
+            drawPixelRect(x + 5, y + 2, 3, 5, hair);
+            drawPixelRect(x + 20, y + 2, 3, 5, hair);
+
+            if (!isPlayer || char.dir !== 'up') {
+                const eyeShift = isPlayer
+                    ? (char.dir === 'left' ? -2 : (char.dir === 'right' ? 2 : 0))
+                    : -1;
+
+                drawPixelRect(x + 9 + eyeShift, y + 6, 2, 3, '#0f172a');
+                drawPixelRect(x + 16 + eyeShift, y + 6, 2, 3, '#0f172a');
+
+                if (!isPlayer && char.glasses) {
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(x + 7 + eyeShift, y + 5, 5, 4);
+                    ctx.strokeRect(x + 14 + eyeShift, y + 5, 5, 4);
+                }
+            }
+
+            if (!isPlayer) {
+                const badgeY = y - 22 + Math.sin(state.animTime * 4 + char.id) * 2.5;
+                const isUnlocked = char.id <= state.currentLevel;
+
+                drawPixelRect(x + 3, badgeY, 22, 16, char.completed ? '#10b981' : (isUnlocked ? '#f59e0b' : '#334155'));
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(x + 3, badgeY, 22, 16);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 10px "Rubik", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const symbol = char.completed ? '✓' : (isUnlocked ? '!' : '🔒');
+                ctx.fillText(symbol, x + 14, badgeY + 8.5);
+            }
+        }
+
+        function drawTargetMarker() {
+            if (!state.targetPoint) return;
+            const pulse = Math.sin(state.animTime * 8) * 3;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(state.targetPoint.x, state.targetPoint.y, 8 + pulse, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        function drawFloatingTexts() {
+            for (const ft of state.floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, ft.life);
+                ctx.font = 'bold 12px "Rubik", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.scale(camera.scale, camera.scale);
+            ctx.translate(-camera.x, -camera.y);
+
+            if (state.currentLocation === 'dance') {
+                drawDanceCelebrationScene();
+            } else {
+                if (state.currentLocation === 'office1') drawOffice1();
+                else if (state.currentLocation === 'roundtable') drawRoundtableRoom();
+
+                drawTargetMarker();
+
+                const visibleNpcs = npcs.filter(n => n.location === state.currentLocation);
+                const entities = [
+                    { obj: player, isPlayer: true },
+                    ...visibleNpcs.map(n => ({ obj: n, isPlayer: false }))
+                ].sort((a, b) => a.obj.y - b.obj.y);
+
+                for (const ent of entities) {
+                    drawCharacter(ent.obj, ent.isPlayer);
+                }
+
+                drawFloatingTexts();
+            }
+
+            ctx.restore();
+
+            if (state.transitionAlpha > 0) {
+                ctx.fillStyle = `rgba(15, 23, 42, ${state.transitionAlpha})`;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * DIALOGUE & FEEDBACK SYSTEM
+         * ============================================================================
+         */
+        function tryInteract() {
+            if (!state.started || state.dialogueOpen || state.currentLocation === 'dance') return;
+
+            const nearDoor = isNearActiveDoor();
+            if (nearDoor) {
+                triggerLocationTransition(nearDoor.targetLoc, nearDoor.spawnX, nearDoor.spawnY);
+                return;
+            }
+
+            const npc = getNearbyNpc();
+            if (!npc) return;
+
+            if (npc.completed) {
+                audio.talk();
+                addFloatingText(npc.x + 14, npc.y - 10, "Approved! ✓", "#34d399");
+                return;
+            }
+
+            if (npc.id > state.currentLevel) {
+                audio.locked();
+                addFloatingText(npc.x + 14, npc.y - 10, `Stage ${state.currentLevel} first!`, "#f87171");
+                return;
+            }
+
+            openDialogue(npc.id);
+        }
+
+        function openDialogue(levelId) {
+            state.dialogueOpen = true;
+            state.targetPoint = null;
+            state.activeNpcId = levelId;
+            keys.up = keys.down = keys.left = keys.right = false;
+            audio.talk();
+
+            const data = LEVELS_DATA.find(l => l.id === levelId);
+            document.getElementById('npc-avatar').textContent = data.avatar;
+            document.getElementById('npc-level-tag').textContent = `STAGE ${data.id}/6`;
+            document.getElementById('npc-name').textContent = data.name;
+            document.getElementById('npc-role').textContent = data.role;
+            document.getElementById('npc-speech').textContent = data.speech;
+            document.getElementById('npc-question').textContent = data.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            const feedbackBox = document.getElementById('feedback-box');
+            optionsContainer.innerHTML = '';
+            optionsContainer.classList.remove('hidden');
+            feedbackBox.classList.add('hidden');
+
+            data.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full p-3.5 text-xs sm:text-sm font-semibold leading-snug';
+                btn.textContent = opt.text;
+                btn.onclick = () => handleOptionSelect(opt);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('dialogue-overlay').classList.remove('hidden');
+        }
+
+        function handleOptionSelect(option) {
+            const optionsContainer = document.getElementById('options-container');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+            const continueBtn = document.getElementById('feedback-continue-btn');
+
+            optionsContainer.classList.add('hidden');
+            feedbackBox.classList.remove('hidden');
+
+            if (option.correct) {
+                audio.success();
+                feedbackBox.className = 'mt-2 p-3.5 rounded-xl border-2 bg-emerald-950/90 border-emerald-500 text-emerald-100';
+                feedbackIcon.textContent = '🎉';
+                feedbackTitle.textContent = 'Excellent! Great etiquette!';
+                feedbackTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-emerald-300';
+                feedbackDesc.textContent = option.explanation;
+
+                state.trust = Math.min(100, state.trust + 10);
+                updateHUD();
+
+                const npc = npcs.find(n => n.id === state.activeNpcId);
+                npc.completed = true;
+
+                if (state.currentLevel === 1) {
+                    continueBtn.textContent = 'Go to Round Table ▲';
+                } else if (state.currentLevel === 4) {
+                    continueBtn.textContent = 'Return to Main Office ▼';
+                } else if (state.currentLevel < 6) {
+                    continueBtn.textContent = 'Next Partner ➔';
+                } else {
+                    continueBtn.textContent = 'Go to Dance Plaza! 🎊';
+                }
+
+                continueBtn.onclick = () => {
+                    closeDialogue();
+                    addFloatingText(npc.x + 14, npc.y - 12, "Respect earned! 🤝", "#34d399");
+
+                    if (state.currentLevel < 6) {
+                        state.currentLevel++;
+                        updateHUD();
+                        if (state.currentLevel === 2) {
+                            addFloatingText(400, 95, "Round Table door open! ▲", "#fbbf24");
+                        } else if (state.currentLevel === 5) {
+                            addFloatingText(400, 435, "Exit to Main Office open! ▼", "#fbbf24");
+                        }
+                    } else {
+                        state.currentLevel = 7;
+                        startDanceCelebration();
+                    }
+                };
+            } else {
+                audio.error();
+                feedbackBox.className = 'mt-2 p-3.5 rounded-xl border-2 bg-red-950/90 border-red-500 text-red-100';
+                feedbackIcon.textContent = '⚠️';
+                feedbackTitle.textContent = 'Etiquette Mistake!';
+                feedbackTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-red-300';
+                feedbackDesc.textContent = option.explanation;
+
+                state.trust = Math.max(10, state.trust - 15);
+                updateHUD();
+
+                continueBtn.textContent = 'Try Again ↺';
+                continueBtn.onclick = () => {
+                    feedbackBox.classList.add('hidden');
+                    optionsContainer.classList.remove('hidden');
+                };
+            }
+        }
+
+        function closeDialogue() {
+            state.dialogueOpen = false;
+            state.activeNpcId = null;
+            document.getElementById('dialogue-overlay').classList.add('hidden');
+        }
+
+        function startDanceCelebration() {
+            state.currentLocation = 'dance';
+            state.transitionAlpha = 1.0;
+            initConfetti();
+            audio.victory();
+            audio.setMusicMode('dance');
+
+            document.getElementById('interact-prompt').classList.add('hidden');
+            document.getElementById('mobile-controls').classList.add('hidden');
+            document.getElementById('final-trust-text').textContent = `${state.trust}%`;
+
+            let rank = "Diplomat Apprentice";
+            if (state.trust === 100) rank = "Grandmaster of Guanxi";
+            else if (state.trust >= 80) rank = "Honored Partner";
+            else if (state.trust >= 50) rank = "Skilled Negotiator";
+
+            document.getElementById('final-rank-text').textContent = rank;
+            document.getElementById('victory-banner').classList.remove('hidden');
+            updateHUD();
+            resizeCanvas();
+        }
+
+        function updateHUD() {
+            const trustBar = document.getElementById('trust-bar');
+            const trustValue = document.getElementById('trust-value');
+            const stageBadge = document.getElementById('stage-badge');
+            const objectiveText = document.getElementById('objective-text');
+            const locBadge = document.getElementById('location-badge');
+
+            trustBar.style.width = `${state.trust}%`;
+            trustValue.textContent = `${state.trust}%`;
+
+            if (state.trust >= 70) {
+                trustBar.className = 'h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-300';
+                trustValue.className = 'text-[11px] font-extrabold text-emerald-400';
+            } else if (state.trust >= 40) {
+                trustBar.className = 'h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300';
+                trustValue.className = 'text-[11px] font-extrabold text-amber-400';
+            } else {
+                trustBar.className = 'h-full bg-gradient-to-r from-red-600 to-orange-500 transition-all duration-300';
+                trustValue.className = 'text-[11px] font-extrabold text-red-400';
+            }
+
+            if (state.currentLocation === 'office1') locBadge.textContent = 'MAIN OFFICE';
+            else if (state.currentLocation === 'roundtable') locBadge.textContent = 'ROUND TABLE';
+            else locBadge.textContent = 'SHANGHAI PLAZA';
+
+            if (state.currentLevel <= 6) {
+                stageBadge.textContent = `${state.currentLevel}/6`;
+                const nextPartner = LEVELS_DATA.find(l => l.id === state.currentLevel);
+                if (nextPartner.location !== state.currentLocation) {
+                    objectiveText.textContent = nextPartner.location === 'roundtable'
+                        ? 'Goal: Enter the "ROUND TABLE ▲" door'
+                        : 'Goal: Return to "MAIN OFFICE ▼"';
+                } else {
+                    objectiveText.textContent = `Goal: Approach ${nextPartner.name}`;
+                }
+            } else {
+                stageBadge.textContent = '6/6 ✓';
+                objectiveText.textContent = 'Celebrating at the Shanghai Dance Plaza!';
+            }
+        }
+
+        function resetGame() {
+            state.started = true;
+            state.dialogueOpen = false;
+            state.currentLocation = 'office1';
+            state.currentLevel = 1;
+            state.trust = 100;
+            state.activeNpcId = null;
+            state.targetPoint = null;
+            state.floatingTexts = [];
+            state.transitionAlpha = 0.6;
+
+            player.x = 110;
+            player.y = 350;
+            player.dir = 'right';
+
+            npcs.forEach(n => n.completed = false);
+
+            document.getElementById('start-overlay').classList.add('hidden');
+            document.getElementById('dialogue-overlay').classList.add('hidden');
+            document.getElementById('victory-banner').classList.add('hidden');
+            document.getElementById('mobile-controls').classList.remove('hidden');
+
+            audio.setMusicMode('office');
+            updateHUD();
+            resizeCanvas();
+            audio.talk();
+        }
+
+        /**
+         * ============================================================================
+         * TOUCH CONTROLS, KEYBOARD & CANVAS TAPS
+         * ============================================================================
+         */
+        window.addEventListener('keydown', (e) => {
+            const code = e.code;
+            if (code === 'ArrowUp' || code === 'KeyW') keys.up = true;
+            if (code === 'ArrowDown' || code === 'KeyS') keys.down = true;
+            if (code === 'ArrowLeft' || code === 'KeyA') keys.left = true;
+            if (code === 'ArrowRight' || code === 'KeyD') keys.right = true;
+
+            if (code === 'KeyE' || code === 'Space' || code === 'Enter') {
+                if (state.started && !state.dialogueOpen && state.currentLocation !== 'dance') {
+                    e.preventDefault();
+                    tryInteract();
+                }
+            }
+            if (code === 'Escape' && state.dialogueOpen) {
+                closeDialogue();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const code = e.code;
+            if (code === 'ArrowUp' || code === 'KeyW') keys.up = false;
+            if (code === 'ArrowDown' || code === 'KeyS') keys.down = false;
+            if (code === 'ArrowLeft' || code === 'KeyA') keys.left = false;
+            if (code === 'ArrowRight' || code === 'KeyD') keys.right = false;
+        });
+
+        function handleCanvasPointer(clientX, clientY) {
+            if (!state.started || state.dialogueOpen || state.currentLocation === 'dance') return;
+            audio.unlock();
+
+            const worldPt = screenToWorld(clientX, clientY);
+
+            const nearNpc = getNearbyNpc();
+            if (nearNpc) {
+                if (worldPt.x >= nearNpc.x - 24 && worldPt.x <= nearNpc.x + nearNpc.w + 24 &&
+                    worldPt.y >= nearNpc.y - 32 && worldPt.y <= nearNpc.y + nearNpc.h + 24) {
+                    tryInteract();
+                    return;
+                }
+            }
+
+            state.targetPoint = {
+                x: Math.max(24, Math.min(WORLD_W - 24, worldPt.x)),
+                y: Math.max(76, Math.min(WORLD_H - 24, worldPt.y))
+            };
+        }
+
+        canvas.addEventListener('mousedown', (e) => handleCanvasPointer(e.clientX, e.clientY));
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handleCanvasPointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        document.querySelectorAll('.dpad-btn').forEach(btn => {
+            const dir = btn.dataset.dir;
+            const press = (e) => {
+                e.preventDefault();
+                audio.unlock();
+                keys[dir] = true;
+                btn.classList.add('pressed');
+            };
+            const release = (e) => {
+                e.preventDefault();
+                keys[dir] = false;
+                btn.classList.remove('pressed');
+            };
+
+            btn.addEventListener('touchstart', press, { passive: false });
+            btn.addEventListener('touchend', release, { passive: false });
+            btn.addEventListener('touchcancel', release, { passive: false });
+            btn.addEventListener('mousedown', press);
+            btn.addEventListener('mouseup', release);
+            btn.addEventListener('mouseleave', release);
+        });
+
+        document.getElementById('start-btn').addEventListener('click', () => {
+            audio.unlock();
+            resetGame();
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            resetGame();
+        });
+
+        document.getElementById('close-dialogue-btn').addEventListener('click', () => {
+            closeDialogue();
+        });
+
+        document.getElementById('mobile-action-btn').addEventListener('click', () => {
+            audio.unlock();
+            tryInteract();
+        });
+
+        document.getElementById('music-toggle').addEventListener('click', (e) => {
+            audio.musicEnabled = !audio.musicEnabled;
+            e.currentTarget.textContent = audio.musicEnabled ? '🎵' : '🔇';
+            if (audio.musicEnabled) audio.unlock();
+        });
+
+        document.getElementById('sfx-toggle').addEventListener('click', (e) => {
+            audio.sfxEnabled = !audio.sfxEnabled;
+            e.currentTarget.textContent = audio.sfxEnabled ? '🔊' : '🔈';
+            if (audio.sfxEnabled) audio.unlock();
+        });
+
+        /**
+         * ============================================================================
+         * MAIN LOOP
+         * ============================================================================
+         */
+        let lastTimestamp = 0;
+
+        function gameLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+            lastTimestamp = timestamp;
+
+            update(dt);
+            render();
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            updateHUD();
+            updateCamera(1);
+            requestAnimationFrame(gameLoop);
+        });
+    </script>
+</body>
+</html>
